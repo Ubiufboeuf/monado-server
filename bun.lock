@@ -8,7 +8,7 @@
         "@libsql/client": "0.18.0",
         "@yt-dlx/media": "0.3.1",
         "@yt-dlx/streams": "0.1.1",
-        "@yt-dlx/yt": "0.4.1",
+        "@yt-dlx/yt": "0.4.5",
         "express": "5.2.1",
         "express-static": "1.2.6",
         "zod": "4.6.5",
@@ -145,7 +145,7 @@
 
     "@yt-dlx/streams": ["@yt-dlx/streams@0.1.1", "", {}, "sha512-gS0LLFDhi51CfU+N/exMqKvO6S+wsGZ2h36teIQzmrdXpr/iIOiLKE5qIl2+g6WroDtiGXRngG22bs3BvvCIJA=="],
 
-    "@yt-dlx/yt": ["@yt-dlx/yt@0.4.1", "", {}, "sha512-Ak/j2b6S2CD5kDEBcQKdAJmglQGY65vVwIKYr5sU4Oxz+SDFtgfgVY2K0IFAdfsJ/TIP8CW/o76P9wu9oTDyYw=="],
+    "@yt-dlx/yt": ["@yt-dlx/yt@0.4.5", "", { "dependencies": { "temporal-polyfill": "1.0.6" } }, "sha512-+OWJxHK0y8GIwRFl5zJ677YVEMXFU7k/FiLN4bT9oXBJ3pPXf3W7Rv6bZZrwk7xeTLDva6XNRuh1BJ1yal1h7Q=="],
 
     "accepts": ["accepts@2.0.0", "", { "dependencies": { "mime-types": "^3.0.0", "negotiator": "^1.0.0" } }, "sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng=="],
 
@@ -388,6 +388,12 @@
     "side-channel-weakmap": ["side-channel-weakmap@1.0.2", "", { "dependencies": { "call-bound": "^1.0.2", "es-errors": "^1.3.0", "get-intrinsic": "^1.2.5", "object-inspect": "^1.13.3", "side-channel-map": "^1.0.1" } }, "sha512-WPS/HvHQTYnHisLo9McqBHOJk2FkHO/tlpvldyrnem4aeQp4hai3gythswg6p01oSoTl58rcpiFAjF2br2Ak2A=="],
 
     "statuses": ["statuses@2.0.2", "", {}, "sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw=="],
+
+    "temporal-polyfill": ["temporal-polyfill@1.0.6", "", { "dependencies": { "temporal-spec": "1.0.1", "temporal-utils": "1.0.3" } }, "sha512-tYyEry1HLGUDbm2356W3iYD0OZdo7rlP7h98Zr/EnjqLZQwTAfcBDUvJnJbfA15v/vQad57hJZScG5O0W2oKEA=="],
+
+    "temporal-spec": ["temporal-spec@1.0.1", "", {}, "sha512-wxVoanmDeavXie1vu2JaQ3WIc3JZnWAOYFBsJyATaVsXsycKYUflGsyBmrRSnoCpZJpwPyr38VpgSUlQ8CbFxg=="],
+
+    "temporal-utils": ["temporal-utils@1.0.3", "", {}, "sha512-9jbTSX3HvkOWvDpNpFzwX/d1mkCrgQgwLmVTOEiuocZGKHsrQJtttGZFmybJ2zYP5zCSZuU5ZyeS8+eOEPABiQ=="],
 
     "tinyglobby": ["tinyglobby@0.2.17", "", { "dependencies": { "fdir": "^6.5.0", "picomatch": "^4.0.4" } }, "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="],
 
