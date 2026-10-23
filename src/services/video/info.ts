@@ -1,34 +1,41 @@
 import { db } from '@/config/db'
-import type { DatabaseStatement } from '@/types/dbTypes'
+import type { DatabaseStatements } from '@/types/dbTypes'
 import type { GetResult } from '@/types/serviceTypes'
 import type { Video } from '@/types/videoTypes'
-import { validateVideo } from '@/validations/videoValidations'
+import { validateCreatorRow } from '@/validations/creatorValidations'
+import { validateVideoRow } from '@/validations/videoValidations'
 
-function getVideoStatement (id: string) {
-  const stmt: DatabaseStatement = {
-    sql: 'SELECT * FROM videos WHERE id = ?',
-    args: [id]
-  }
+function getVideoStatement (id: string): DatabaseStatements {
+  const videoQuery = 'SELECT * FROM videos WHERE id = ?'
+  const videoArgs = [id]
+
+  const creatorQuery = 'SELECT * FROM creators WHERE id = (SELECT creator_id FROM videos WHERE id = ?)'
+  const creatorArgs = [id]
   
-  return stmt
+  const stmts = [{ sql: videoQuery, args: videoArgs }, { sql: creatorQuery, args: creatorArgs }]
+  
+  return stmts
 }
 
 export async function getVideoInfo (id: string): Promise<GetResult<Video | undefined>> {
-  const stmt = getVideoStatement(id)
-  const result = await db.execute(stmt)
-  const videoRow = result.rows[0]
+  const stmts = getVideoStatement(id)
+  const [videoResult, creatorResult] = await db.batch(stmts)
+  const videoRows = videoResult.rows
 
-  if (!videoRow.length) {
+  if (!videoRows.length) {
     return {
       success: false,
       error: 'No se encontró el video'
     }
   }
+  
+  const creatorValidation = validateCreatorRow(creatorResult.rows[0])
+  if (!creatorValidation.success) {
+    console.error(creatorValidation.error)
+    throw new Error('Datos del creador del video inválidos')
+  }
 
-  console.log(result)
-  console.log(videoRow)
-
-  const videoValidation = validateVideo(videoRow)
+  const videoValidation = validateVideoRow(videoRows[0], creatorValidation.data)
   if (!videoValidation.success) {
     return {
       success: false,
