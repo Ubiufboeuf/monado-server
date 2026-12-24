@@ -5,6 +5,9 @@ import { recomendationsRouter } from '@/routers/recomendationsRouter'
 import express from 'express'
 import { getErrorsDetails } from '@/errors'
 import { connectToDB } from '@/config/db'
+import { createServer as createHttpsServer } from 'node:https'
+import { createServer as createHttpServer } from 'node:http'
+import { createServerOptions } from '@/config/https'
 
 async function main () {
   try {
@@ -15,7 +18,9 @@ async function main () {
     return
   }
   
+  const isDev = process.env.NODE_ENV === 'development'
   const app = express()
+  
   app.disable('x-powered-by')
   app.use(corsMiddleware())
   
@@ -23,8 +28,15 @@ async function main () {
   app.use('/recomendations', recomendationsRouter)
 
   app.use((_, res) => res.status(404).end())
+
+  const server = isDev
+    ? createHttpsServer(createServerOptions(), app)
+    : createHttpServer(app)
+
   
-  app.listen(PORT, () => console.log(`Escuchando en el puerto: ${PORT}`))
+  server.listen(Number(PORT), '0.0.0.0', () =>
+    console.log(`Servidor ${isDev ? 'HTTPS' : 'HTTP'} levantado en el puerto :${PORT}`)
+  )
 }
 
 await main()
