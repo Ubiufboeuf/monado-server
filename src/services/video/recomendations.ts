@@ -1,8 +1,13 @@
 import { db } from '@/config/db'
+import type { Cursor } from '@/types/cursorTypes'
 import type { DatabaseStatements } from '@/types/dbTypes'
 import type { Video } from '@/types/videoTypes'
 import { validateCreatorRow } from '@/validations/creatorValidations'
 import { validateVideoRow } from '@/validations/videoValidations'
+
+export async function getVideosByCursor (cursor: Cursor, limit: number) {
+  return 'xd'
+}
 
 function getRecomendationsStatements (id: string): DatabaseStatements {
   const videosQuery = 'SELECT * FROM videos WHERE id != ?'
