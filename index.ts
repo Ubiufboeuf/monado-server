@@ -8,6 +8,7 @@ import { connectToDB } from '@/config/db'
 import { createServer as createHttpsServer } from 'node:https'
 import { createServer as createHttpServer } from 'node:http'
 import { createServerOptions } from '@/config/https'
+import { assetsRouter } from '@/routers/assetsRouter'
 
 async function main () {
   try {
@@ -26,6 +27,7 @@ async function main () {
   
   app.use('/video', videoRouter)
   app.use('/recomendations', recomendationsRouter)
+  app.use('/', assetsRouter)
 
   app.use((_, res) => res.status(404).end())
 

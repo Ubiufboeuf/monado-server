@@ -1,3 +1,4 @@
 export const DIRECTORIES = {
-  STREAMS: 'public/streams'
+  STREAMS: 'public/streams',
+  THUMBNAILS: 'public/assets'
 } as const

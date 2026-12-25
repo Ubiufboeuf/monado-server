@@ -1,5 +1,5 @@
-import { createCursor, cursorFromBase64 } from '@/lib/cursor'
-import { getRecomendationsById, getVideosByCursor } from '@/services/video/recomendations'
+import { createCursor, cursorFromBase64, cursorToBase64 } from '@/lib/cursor'
+import { getRecomendationsById, getRecomendationsByCursor } from '@/services/video/recomendations'
 import type { Cursor } from '@/types/cursorTypes'
 import { Router } from 'express'
 
@@ -11,7 +11,7 @@ recomendationsRouter.get('/', async (req, res) => {
   const limit = Number(query.limit ?? 1)
   let requestCursor = query.cursor
 
-  if (requestCursor === 'null') {
+  if (requestCursor === 'null' || requestCursor === 'undefined') {
     requestCursor = undefined
   }
 
@@ -28,9 +28,14 @@ recomendationsRouter.get('/', async (req, res) => {
       .json({ error: 'Hubo un error manejando el cursor' })
   }
     
-  const result = await getVideosByCursor(cursor, limit)
-
-  console.log(result)
+  const { list, nextCursor } = await getRecomendationsByCursor(cursor, limit)
+  
+  return res.json({
+    videos: list,
+    nextCursor: nextCursor
+      ? cursorToBase64(nextCursor)
+      : null
+  })
 })
 
 recomendationsRouter.get('/:id', async (req, res) => {

@@ -5,7 +5,15 @@ import type z from 'zod'
 
 type Creator = z.infer<typeof VideoSchema>['creator']
 
-export function validateVideoRow (row: Row, creator: Creator) {
+export function validateVideoRow (row: Row, creator?: Creator) {
+  if (!creator) {
+    creator = {
+      id: row.creator_id?.toString() ?? '',
+      name: row.creator_name?.toString() ?? '',
+      channelUrl: row.creator_channel_url?.toString() ?? ''
+    }
+  }
+  
   return VideoRowSchema
     .transform((data) => ({
       id: data.id,

@@ -1,12 +1,45 @@
 import { db } from '@/config/db'
+import { createCursor } from '@/lib/cursor'
 import type { Cursor } from '@/types/cursorTypes'
 import type { DatabaseStatements } from '@/types/dbTypes'
 import type { Video } from '@/types/videoTypes'
 import { validateCreatorRow } from '@/validations/creatorValidations'
 import { validateVideoRow } from '@/validations/videoValidations'
 
-export async function getVideosByCursor (cursor: Cursor, limit: number) {
-  return 'xd'
+export async function getRecomendationsByCursor (cursor: Cursor, limit: number) {
+  const result = await db.execute({
+    sql: `
+      SELECT
+        v.*,
+        c.name AS creator_name,
+        c.channelUrl AS creator_channel_url
+      FROM videos v
+      INNER JOIN creators c ON v.creator_id = c.id
+      WHERE (? IS NULL OR v.id > ?)
+      ORDER BY v.id ASC
+      LIMIT ?
+    `,
+    args: [cursor.lastId, cursor.lastId, limit + 1]
+  })
+
+  const hasMore = result.rows.length > limit
+  const list = result.rows.slice(0, limit)
+
+  const recomendations: Video[] = []
+
+  for (const row of list) {
+    const videoValidation = validateVideoRow(row)
+    if (!videoValidation.success) continue
+
+    recomendations.push(videoValidation.data)
+  }
+
+  return {
+    list: recomendations,
+    nextCursor: hasMore
+      ? createCursor({ lastId: String(list.at(-1)?.id) })
+      : null
+  }
 }
 
 function getRecomendationsStatements (id: string): DatabaseStatements {
