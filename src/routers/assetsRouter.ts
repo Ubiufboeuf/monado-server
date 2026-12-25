@@ -13,3 +13,10 @@ assetsRouter.get('/thumbnails/:vid/:tid', (req, res) => {
   const thumbnail = `${resolve(DIRECTORIES.THUMBNAILS)}/${vid}/${tid}`
   return res.sendFile(thumbnail)
 })
+
+assetsRouter.get('/avatars/:cid', (req, res) => {
+  const { cid } = req.params
+
+  const avatar = `${resolve(DIRECTORIES.AVATARS)}/${cid}/avatar.webp`
+  return res.sendFile(avatar)
+})
