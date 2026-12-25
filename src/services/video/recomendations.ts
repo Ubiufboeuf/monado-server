@@ -1,5 +1,6 @@
 import { db } from '@/config/db'
 import { createCursor } from '@/lib/cursor'
+import { shuffle } from '@/lib/shuffle'
 import type { Cursor } from '@/types/cursorTypes'
 import type { DatabaseStatements } from '@/types/dbTypes'
 import type { Video } from '@/types/videoTypes'
@@ -33,6 +34,8 @@ export async function getRecomendationsByCursor (cursor: Cursor, limit: number) 
 
     recomendations.push(videoValidation.data)
   }
+
+  shuffle(recomendations)
 
   return {
     list: recomendations,
