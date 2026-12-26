@@ -1,5 +1,5 @@
 import { corsMiddleware } from '@/config/cors'
-import { PORT } from '@/constants/api'
+import { PORT } from '@/constants/env'
 import { videoRouter } from '@/routers/videoRouter'
 import { recomendationsRouter } from '@/routers/recomendationsRouter'
 import express from 'express'

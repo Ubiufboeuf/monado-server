@@ -1,4 +1,4 @@
-import { ENV_ORIGINS } from '@/constants/api'
+import { ENV_ORIGINS } from '@/constants/env'
 import type { NextFunction, Request, Response } from 'express'
 
 export const corsMiddleware = ({ acceptedOrigins = [] }: { acceptedOrigins?: string[] } = {}) => (req: Request, res: Response, next: NextFunction) => {
