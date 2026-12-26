@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "start": "bun index.ts",
-    "dev": "bun --watch index.ts"
+    "dev": "bun --watch index.ts",
+    "local": "DB=local bun index.ts"
   },
   "dependencies": {
     "@libsql/client": "0.18.0",
