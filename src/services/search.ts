@@ -20,7 +20,7 @@ export async function initSearch () {
 export async function searchVideos (query: string, limit: number) {
   const ids = await searchEngine.search(query, limit)
 
-  console.log(ids)
+  // console.log(ids)
 
   // Recuperar los videos correspondientes desde SQLite,
   // conservando el orden de relevancia.
