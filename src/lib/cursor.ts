@@ -1,7 +1,11 @@
-import type { Cursor } from '@/types/cursorTypes'
+import type { Cursor, RecomendationsCursor } from '@/types/cursorTypes'
 
-export function createCursor ({ lastId = null }: { lastId?: string | null } = {}) {
-  return { lastId }
+export function createCursor (cursor: Partial<Cursor> & Partial<RecomendationsCursor> = {}) {
+  return {
+    lastId: cursor.lastId,
+    lastScore: cursor.lastScore,
+    seed: cursor.seed
+  }
 }
 
 export function cursorFromBase64 (cursor: string) {
