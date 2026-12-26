@@ -6,6 +6,7 @@
       "name": "monado-api",
       "dependencies": {
         "@libsql/client": "0.18.0",
+        "@mangufaf/lake": "1.2.0",
         "@yt-dlx/media": "0.4.0",
         "@yt-dlx/streams": "0.1.1",
         "@yt-dlx/yt": "0.4.5",
@@ -86,6 +87,8 @@
     "@libsql/linux-x64-musl": ["@libsql/linux-x64-musl@0.5.29", "", { "os": "linux", "cpu": "x64" }, "sha512-gquqwA/39tH4pFl+J9n3SOMSymjX+6kZ3kWgY3b94nXFTwac9bnFNMffIomgvlFaC4ArVqMnOZD3nuJ3H3VO1w=="],
 
     "@libsql/win32-x64-msvc": ["@libsql/win32-x64-msvc@0.5.29", "", { "os": "win32", "cpu": "x64" }, "sha512-4/0CvEdhi6+KjMxMaVbFM2n2Z44escBRoEYpR+gZg64DdetzGnYm8mcNLcoySaDJZNaBd6wz5DNdgRmcI4hXcg=="],
+
+    "@mangufaf/lake": ["@mangufaf/lake@1.2.0", "", {}, "sha512-6bhTNe1jbNhEna+rp7ow9bVxRsyIEZWQet5kQDVAJq4ANtE0Bgdkeq4iUlD+V0rPdSZaBYxpW16sY9XC6QGY4w=="],
 
     "@neon-rs/load": ["@neon-rs/load@0.0.4", "", {}, "sha512-kTPhdZyTQxB+2wpiRcFWrDcejc4JI6tkPuS7UZCG4l6Zvc5kU/gGQ/ozvHTh1XR5tS+UlfAfGuPajjzQjCiHCw=="],
 

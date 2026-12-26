@@ -9,6 +9,7 @@ import { createServer as createHttpsServer } from 'node:https'
 import { createServer as createHttpServer } from 'node:http'
 import { createServerOptions } from '@/config/https'
 import { assetsRouter } from '@/routers/assetsRouter'
+import { searchRouter } from '@/routers/searchRouter'
 
 async function main () {
   try {
@@ -25,9 +26,10 @@ async function main () {
   app.disable('x-powered-by')
   app.use(corsMiddleware())
   
+  app.use('/', assetsRouter)
   app.use('/video', videoRouter)
   app.use('/recomendations', recomendationsRouter)
-  app.use('/', assetsRouter)
+  app.use('/search', searchRouter)
 
   app.use((_, res) => res.status(404).end())
 
