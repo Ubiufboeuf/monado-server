@@ -1,20 +1,19 @@
 import { createCursor, cursorFromBase64, cursorToBase64 } from '@/lib/cursor'
-import { getRecomendationsById, getRecomendationsByCursor } from '@/services/video/recomendations'
+import { getRecomendations } from '@/services/video/recomendations'
 import type { Cursor } from '@/types/cursorTypes'
 import { Router } from 'express'
 
 export const recomendationsRouter = Router()
 
+const parseNullish = (data: string | undefined) => (data === 'null' || data === 'undefined') ? undefined : data
+
 recomendationsRouter.get('/', async (req, res) => {
   const { query } = req
 
   const limit = Number(query.limit ?? 1)
-  let requestCursor = query.cursor
-
-  if (requestCursor === 'null' || requestCursor === 'undefined') {
-    requestCursor = undefined
-  }
-
+  const skip = parseNullish(query.skip?.toString())
+  const requestCursor = parseNullish(query.cursor?.toString())
+  
   let cursor: Cursor
 
   try {
@@ -28,7 +27,7 @@ recomendationsRouter.get('/', async (req, res) => {
       .json({ error: 'Hubo un error manejando el cursor' })
   }
     
-  const { list, nextCursor } = await getRecomendationsByCursor(cursor, limit)
+  const { list, nextCursor } = await getRecomendations({ cursor, id: skip, limit })
   
   return res.json({
     videos: list,
@@ -38,8 +37,3 @@ recomendationsRouter.get('/', async (req, res) => {
   })
 })
 
-recomendationsRouter.get('/:id', async (req, res) => {
-  const { id } = req.params
-  const recomendations = await getRecomendationsById(id)
-  res.json(recomendations)
-})
