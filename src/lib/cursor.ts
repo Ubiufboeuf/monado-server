@@ -11,7 +11,7 @@ export function createCursor (cursor: Partial<Cursor> & Partial<RecomendationsCu
 export function cursorFromBase64 (cursor: string) {
   const decodedCursor = Buffer.from(cursor, 'base64url').toString('utf8')
   const currentCursor = JSON.parse(decodedCursor)
-  return createCursor({ lastId: currentCursor?.lastId })
+  return createCursor(currentCursor)
 }
 
 export function cursorToBase64 (cursor: Cursor) {
