@@ -39,11 +39,15 @@ export const lake: SearchEngine = {
     })
   },
 
-  async search (query, limit) {
+  async search (query, limit, offset = 0) {
     if (!engine) throw new Error('Lake is not initialized')
 
-    const results = await engine.query(query, { limit })
+    const results = await engine.query(query, {
+      limit: offset + limit
+    })
 
-    return results.map(({ item }) => item.id)
+    return results
+      .slice(offset, offset + limit)
+      .map(({ item }) => item.id)
   }
 }

@@ -19,12 +19,27 @@ export async function initSearch () {
   await searchEngine.init()
 }
 
-export async function searchVideos (query: string, limit: number) {
-  if (!query.trim() || limit <= 0) return []
+export async function searchVideos (
+  query: string,
+  limit: number,
+  offset = 0
+) {
+  if (!query.trim() || limit <= 0) {
+    return { videos: [], nextOffset: null }
+  }
 
-  const ids = await searchEngine.search(query, limit)
+  const results = await searchEngine.search(
+    query,
+    limit + 1,
+    offset
+  )
 
-  if (!ids.length) return []
+  const hasMore = results.length > limit
+  const ids = results.slice(0, limit)
+
+  if (!ids.length) {
+    return { videos: [], nextOffset: null }
+  }
 
   const placeholders = ids.map(() => '?').join(', ')
 
@@ -45,7 +60,7 @@ export async function searchVideos (query: string, limit: number) {
     result.rows.map(row => [String(row.id), row])
   )
 
-  return ids.flatMap(id => {
+  const videos = ids.flatMap(id => {
     const row = rows.get(id)
     if (!row) return []
 
@@ -53,4 +68,9 @@ export async function searchVideos (query: string, limit: number) {
 
     return video.success ? [video.data] : []
   })
+
+  return {
+    videos,
+    nextOffset: hasMore ? offset + limit : null
+  }
 }
