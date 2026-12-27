@@ -1,5 +1,7 @@
+import { db } from '@/config/db'
 import { SEARCH_ENGINE } from '@/config/search'
 import type { SearchEngine } from '@/types/searchTypes'
+import { validateVideoRow } from '@/validations/videoValidations'
 
 async function loadSearchEngine (): Promise<SearchEngine> {
   switch (SEARCH_ENGINE) {
@@ -18,10 +20,37 @@ export async function initSearch () {
 }
 
 export async function searchVideos (query: string, limit: number) {
+  if (!query.trim() || limit <= 0) return []
+
   const ids = await searchEngine.search(query, limit)
 
-  // console.log(ids)
+  if (!ids.length) return []
 
-  // Recuperar los videos correspondientes desde SQLite,
-  // conservando el orden de relevancia.
+  const placeholders = ids.map(() => '?').join(', ')
+
+  const result = await db.execute({
+    sql: `
+      SELECT
+        videos.*,
+        creators.name AS creator_name,
+        creators.channelUrl AS creator_channel_url
+      FROM videos
+      INNER JOIN creators ON creators.id = videos.creator_id
+      WHERE videos.id IN (${placeholders})
+    `,
+    args: ids
+  })
+
+  const rows = new Map(
+    result.rows.map(row => [String(row.id), row])
+  )
+
+  return ids.flatMap(id => {
+    const row = rows.get(id)
+    if (!row) return []
+
+    const video = validateVideoRow(row)
+
+    return video.success ? [video.data] : []
+  })
 }

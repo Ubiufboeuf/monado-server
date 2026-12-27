@@ -10,6 +10,7 @@ import { createServer as createHttpServer } from 'node:http'
 import { createServerOptions } from '@/config/https'
 import { assetsRouter } from '@/routers/assetsRouter'
 import { searchRouter } from '@/routers/searchRouter'
+import { initSearch } from '@/services/search'
 
 async function main () {
   try {
@@ -30,6 +31,8 @@ async function main () {
   app.use('/video', videoRouter)
   app.use('/recomendations', recomendationsRouter)
   app.use('/search', searchRouter)
+
+  await initSearch()
 
   app.use((_, res) => res.status(404).end())
 
