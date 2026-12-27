@@ -29,6 +29,7 @@ export const lake: SearchEngine = {
 
     engine = createLake<SearchDocument>({
       indexed: [{ origin: 'videos', items }],
+      precision: 'relaxed',
       fields: ['title', 'creator'],
       weights: {
         id: 50,
